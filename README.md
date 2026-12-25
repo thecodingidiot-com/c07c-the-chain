@@ -33,7 +33,7 @@ cd solution
 bash test.sh
 ```
 
-15 cases, all diffed clean against real bash output.
+All cases pass, the shell's against real bash output.
 
 ## License
 
