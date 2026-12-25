@@ -58,6 +58,7 @@ run_case "nonexistent command"     $'nosuchcommand123\n' status_only
 
 WORKDIR=$(mktemp -d)
 run_case "2-stage pipe"           $'echo hello | tr a-z A-Z\n'
+run_case "heredoc before a pipe"  $'cat << EOF | grep one\nline one\nline two\nEOF\n'
 run_case "3-stage pipe"           $'printf "b\\na\\nc\\n" | sort | tr a-z A-Z\n'
 run_case "redirect out"           "echo redirected > $WORKDIR/out.txt\ncat $WORKDIR/out.txt\n"
 run_case "redirect append"        "echo one > $WORKDIR/app.txt\necho two >> $WORKDIR/app.txt\ncat $WORKDIR/app.txt\n"
