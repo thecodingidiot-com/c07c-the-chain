@@ -59,6 +59,7 @@ run_case "nonexistent command"     $'nosuchcommand123\n' status_only
 # "echo ---" tells output that reached the file from output that stayed on stdout
 WORKDIR=$(mktemp -d)
 run_case "2-stage pipe"           $'echo hello | tr a-z A-Z\n'
+run_case "heredoc before a pipe"  $'cat << EOF | grep one\nline one\nline two\nEOF\n'
 run_case "3-stage pipe"           $'printf "b\\na\\nc\\n" | sort | tr a-z A-Z\n'
 run_case "redirect out"           "echo redirected > $WORKDIR/out.txt"$'\n'"echo ---"$'\n'"cat $WORKDIR/out.txt"$'\n'
 run_case "redirect append"        "echo one > $WORKDIR/app.txt"$'\n'"echo two >> $WORKDIR/app.txt"$'\n'"echo ---"$'\n'"cat $WORKDIR/app.txt"$'\n'
